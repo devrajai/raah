@@ -1,0 +1,107 @@
+name: Generate content with Gemini
+
+# Runs once (or on a schedule) to generate the content the site needs.
+# The results are committed as JSON, so the live site NEVER calls Gemini.
+# If the API key is ever removed or the plan becomes paid, the site keeps
+# working exactly as it is — it just stops refreshing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "What to generate"
+        required: true
+        default: "all"
+        type: choice
+        options: [all, courses, faq, extras]
+      limit:
+        description: "Max courses to generate (0 = all). Use 5 for a test run."
+        required: false
+        default: "0"
+      force:
+        description: "Regenerate even if cached (true/false)"
+        required: false
+        default: "false"
+  schedule:
+    # Every Monday at 03:00 UTC (08:30 IST) — refreshes content weekly.
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check secret is present
+        run: |
+          if [ -z "${GEMINI_API_KEY}" ]; then
+            echo "::error::GEMINI_API_KEY secret is not set. Add it in Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          echo "GEMINI_API_KEY is set."
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Generate content
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          ARGS="--only=${{ github.event.inputs.only || 'all' }}"
+          LIMIT="${{ github.event.inputs.limit || '0' }}"
+          if [ "$LIMIT" != "0" ] && [ -n "$LIMIT" ]; then ARGS="$ARGS --limit=$LIMIT"; fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          echo "Running: node scripts/generate.mjs $ARGS"
+          node scripts/generate.mjs $ARGS
+
+      - name: Validate generated JSON
+        run: |
+          set -e
+          for f in data/generated/*.json; do
+            [ -e "$f" ] || continue
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8')); console.log('OK  $f')"
+          done
+
+      - name: Show summary
+        run: |
+          echo "### Generated content" >> $GITHUB_STEP_SUMMARY
+          node -e "
+            const fs=require('fs');
+            const read=(p,d)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'))}catch{return d}};
+            const c=read('data/generated/courses.json',[]);
+            const q=read('data/generated/pari-kb.json',[]);
+            const e=read('data/generated/extras.json',{});
+            console.log('- Courses: '+c.length);
+            console.log('- Pari Q&As: '+q.length);
+            console.log('- Countries: '+((e.abroad||[]).length));
+            console.log('- Free certificates: '+((e.freeCertificates||[]).length));
+          " | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Commit and push
+        run: |
+          git config user.name "raah-bot"
+          git config user.email "raah-bot@users.noreply.github.com"
+          git add data/generated
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: refresh generated content ($(date -u +%Y-%m-%d))"
+            git push
+          fi

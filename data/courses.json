@@ -1,0 +1,1505 @@
+[
+  {
+    "name": "11th–12th Science (PCM)",
+    "levels": [
+      "10"
+    ],
+    "category": "engineering",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Engineering",
+      "Architecture",
+      "Defence",
+      "Tech"
+    ],
+    "goals": [
+      "degree",
+      "abroad",
+      "govt"
+    ],
+    "id": "11th-12th-science-pcm"
+  },
+  {
+    "name": "11th–12th Science (PCB)",
+    "levels": [
+      "10"
+    ],
+    "category": "medical",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Medical",
+      "Nursing",
+      "Pharmacy",
+      "Allied health"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "abroad"
+    ],
+    "id": "11th-12th-science-pcb"
+  },
+  {
+    "name": "11th–12th Commerce",
+    "levels": [
+      "10"
+    ],
+    "category": "commerce",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Accounts",
+      "Business",
+      "Banking",
+      "CA/CS"
+    ],
+    "goals": [
+      "degree",
+      "business",
+      "govt"
+    ],
+    "id": "11th-12th-commerce"
+  },
+  {
+    "name": "11th–12th Arts / Humanities",
+    "levels": [
+      "10"
+    ],
+    "category": "arts",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Law",
+      "Civil services",
+      "Media",
+      "Teaching"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "abroad"
+    ],
+    "id": "11th-12th-arts-humanities"
+  },
+  {
+    "name": "Polytechnic Diploma (Engineering)",
+    "levels": [
+      "10"
+    ],
+    "category": "engineering",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Junior engineer",
+      "Technician",
+      "Supervisor"
+    ],
+    "goals": [
+      "earn",
+      "degree",
+      "govt"
+    ],
+    "id": "polytechnic-diploma-engineering"
+  },
+  {
+    "name": "ITI Trade (Electrician, Fitter, COPA…)",
+    "levels": [
+      "10"
+    ],
+    "category": "vocational",
+    "years": 2,
+    "duration": "1–2 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Technician",
+      "Electrician",
+      "Machinist"
+    ],
+    "goals": [
+      "earn",
+      "govt",
+      "business"
+    ],
+    "id": "iti-trade-electrician-fitter-copa"
+  },
+  {
+    "name": "Diploma in Agriculture",
+    "levels": [
+      "10"
+    ],
+    "category": "bio",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Agriculture officer",
+      "Farm advisor"
+    ],
+    "goals": [
+      "earn",
+      "govt"
+    ],
+    "id": "diploma-in-agriculture"
+  },
+  {
+    "name": "Diploma in Pharmacy (D.Pharm)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "After 12th (PCB)",
+    "jobs": [
+      "Pharmacist",
+      "Medical store"
+    ],
+    "goals": [
+      "earn",
+      "health"
+    ],
+    "id": "diploma-in-pharmacy-d-pharm"
+  },
+  {
+    "name": "Certificate in Computer Basics (CCC)",
+    "levels": [
+      "10"
+    ],
+    "category": "vocational",
+    "years": 0.5,
+    "duration": "3–6 months",
+    "eligibility": "After 10th",
+    "jobs": [
+      "Data entry",
+      "Office assistant"
+    ],
+    "goals": [
+      "earn"
+    ],
+    "id": "certificate-in-computer-basics-ccc"
+  },
+  {
+    "name": "MBBS (Doctor)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 5.5,
+    "duration": "5.5 years",
+    "eligibility": "12th PCB + NEET",
+    "jobs": [
+      "Doctor",
+      "Surgeon",
+      "Specialist"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "govt"
+    ],
+    "id": "mbbs-doctor"
+  },
+  {
+    "name": "BDS (Dental Surgeon)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 5,
+    "duration": "5 years",
+    "eligibility": "12th PCB + NEET",
+    "jobs": [
+      "Dentist",
+      "Orthodontist"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "business"
+    ],
+    "id": "bds-dental-surgeon"
+  },
+  {
+    "name": "BAMS / BHMS (Ayurveda / Homeopathy)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 5.5,
+    "duration": "5.5 years",
+    "eligibility": "12th PCB + NEET",
+    "jobs": [
+      "Ayurvedic doctor",
+      "Clinic"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "business"
+    ],
+    "id": "bams-bhms-ayurveda-homeopathy"
+  },
+  {
+    "name": "BPT (Physiotherapy)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 4.5,
+    "duration": "4.5 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Physiotherapist",
+      "Sports rehab"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "business"
+    ],
+    "id": "bpt-physiotherapy"
+  },
+  {
+    "name": "BSc Nursing",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Staff nurse",
+      "Nurse abroad"
+    ],
+    "goals": [
+      "health",
+      "abroad",
+      "govt"
+    ],
+    "id": "bsc-nursing"
+  },
+  {
+    "name": "GNM Nursing",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (PCB)",
+    "jobs": [
+      "Staff nurse",
+      "Hospital"
+    ],
+    "goals": [
+      "health",
+      "earn",
+      "abroad"
+    ],
+    "id": "gnm-nursing"
+  },
+  {
+    "name": "ANM (Auxiliary Nurse Midwife)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "12th (PCB)",
+    "jobs": [
+      "Nurse",
+      "Community health"
+    ],
+    "goals": [
+      "health",
+      "earn"
+    ],
+    "id": "anm-auxiliary-nurse-midwife"
+  },
+  {
+    "name": "B.Pharm",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th PCB/PCM",
+    "jobs": [
+      "Pharmacist",
+      "Drug research",
+      "Pharma sales"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "business"
+    ],
+    "id": "b-pharm"
+  },
+  {
+    "name": "BSc Cardiac Care Technology",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 3,
+    "duration": "3–4 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Cardiac technologist",
+      "Cath lab",
+      "OT"
+    ],
+    "goals": [
+      "health",
+      "earn"
+    ],
+    "id": "bsc-cardiac-care-technology"
+  },
+  {
+    "name": "BSc Medical Lab Technology (BMLT)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Lab technician",
+      "Diagnostics"
+    ],
+    "goals": [
+      "health",
+      "earn"
+    ],
+    "id": "bsc-medical-lab-technology-bmlt"
+  },
+  {
+    "name": "BSc Radiology / Imaging Technology",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 3,
+    "duration": "3–4 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "X-ray / CT / MRI tech"
+    ],
+    "goals": [
+      "health",
+      "earn",
+      "abroad"
+    ],
+    "id": "bsc-radiology-imaging-technology"
+  },
+  {
+    "name": "BSc Operation Theatre Technology",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "OT technologist",
+      "Surgical assistant"
+    ],
+    "goals": [
+      "health",
+      "earn"
+    ],
+    "id": "bsc-operation-theatre-technology"
+  },
+  {
+    "name": "BSc Dialysis Technology",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Dialysis technician"
+    ],
+    "goals": [
+      "health",
+      "earn"
+    ],
+    "id": "bsc-dialysis-technology"
+  },
+  {
+    "name": "B.Optom (Optometry)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Optometrist",
+      "Eye clinic"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "business"
+    ],
+    "id": "b-optom-optometry"
+  },
+  {
+    "name": "BVSc (Veterinary Doctor)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 5.5,
+    "duration": "5.5 years",
+    "eligibility": "12th PCB + NEET",
+    "jobs": [
+      "Vet doctor",
+      "Animal health"
+    ],
+    "goals": [
+      "health",
+      "degree",
+      "govt"
+    ],
+    "id": "bvsc-veterinary-doctor"
+  },
+  {
+    "name": "BSc Forensic Science",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Forensic expert",
+      "Labs",
+      "Police"
+    ],
+    "goals": [
+      "degree",
+      "govt"
+    ],
+    "id": "bsc-forensic-science"
+  },
+  {
+    "name": "Paramedical Diploma (various)",
+    "levels": [
+      "12"
+    ],
+    "category": "medical",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "12th (PCB)",
+    "jobs": [
+      "Technician",
+      "Clinic assistant"
+    ],
+    "goals": [
+      "health",
+      "earn"
+    ],
+    "id": "paramedical-diploma-various"
+  },
+  {
+    "name": "BSc Biotechnology",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Lab research",
+      "Biotech firms",
+      "Food"
+    ],
+    "goals": [
+      "degree",
+      "abroad"
+    ],
+    "id": "bsc-biotechnology"
+  },
+  {
+    "name": "BSc Microbiology",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Lab",
+      "Quality control",
+      "Pharma"
+    ],
+    "goals": [
+      "degree",
+      "abroad"
+    ],
+    "id": "bsc-microbiology"
+  },
+  {
+    "name": "BSc Agriculture (BSc Agri)",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th PCB/PCM",
+    "jobs": [
+      "Agriculture officer",
+      "Agri business"
+    ],
+    "goals": [
+      "govt",
+      "degree",
+      "business"
+    ],
+    "id": "bsc-agriculture-bsc-agri"
+  },
+  {
+    "name": "BSc Food / Dairy Technology",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th PCB/PCM",
+    "jobs": [
+      "Food technologist",
+      "QC",
+      "FMCG"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "bsc-food-dairy-technology"
+  },
+  {
+    "name": "BSc Nutrition & Dietetics",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB",
+    "jobs": [
+      "Dietitian",
+      "Nutritionist",
+      "Clinic"
+    ],
+    "goals": [
+      "health",
+      "business",
+      "degree"
+    ],
+    "id": "bsc-nutrition-dietetics"
+  },
+  {
+    "name": "BSc Zoology / Botany / Chemistry",
+    "levels": [
+      "12"
+    ],
+    "category": "bio",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCB/PCM",
+    "jobs": [
+      "Research",
+      "Teaching",
+      "Labs"
+    ],
+    "goals": [
+      "degree",
+      "govt"
+    ],
+    "id": "bsc-zoology-botany-chemistry"
+  },
+  {
+    "name": "BE / BTech (all branches)",
+    "levels": [
+      "12"
+    ],
+    "category": "engineering",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th PCM + JEE",
+    "jobs": [
+      "Engineer",
+      "Software",
+      "Core industry"
+    ],
+    "goals": [
+      "degree",
+      "abroad",
+      "govt"
+    ],
+    "id": "be-btech-all-branches"
+  },
+  {
+    "name": "B.Arch (Architecture)",
+    "levels": [
+      "12"
+    ],
+    "category": "engineering",
+    "years": 5,
+    "duration": "5 years",
+    "eligibility": "12th PCM + NATA",
+    "jobs": [
+      "Architect",
+      "Design",
+      "Planning"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "b-arch-architecture"
+  },
+  {
+    "name": "BSc Nautical Science / Merchant Navy",
+    "levels": [
+      "12"
+    ],
+    "category": "engineering",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCM",
+    "jobs": [
+      "Deck officer",
+      "Marine engineer"
+    ],
+    "goals": [
+      "earn",
+      "abroad"
+    ],
+    "id": "bsc-nautical-science-merchant-navy"
+  },
+  {
+    "name": "Commercial Pilot Licence",
+    "levels": [
+      "12"
+    ],
+    "category": "engineering",
+    "years": 2,
+    "duration": "18–24 months",
+    "eligibility": "12th PCM",
+    "jobs": [
+      "Pilot",
+      "Aviation"
+    ],
+    "goals": [
+      "earn",
+      "abroad"
+    ],
+    "id": "commercial-pilot-licence"
+  },
+  {
+    "name": "BCA (Computer Applications)",
+    "levels": [
+      "12"
+    ],
+    "category": "tech",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Developer",
+      "Support",
+      "Testing"
+    ],
+    "goals": [
+      "degree",
+      "earn"
+    ],
+    "id": "bca-computer-applications"
+  },
+  {
+    "name": "BSc Computer Science / IT",
+    "levels": [
+      "12"
+    ],
+    "category": "tech",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCM",
+    "jobs": [
+      "Developer",
+      "Analyst",
+      "Cloud"
+    ],
+    "goals": [
+      "degree",
+      "abroad"
+    ],
+    "id": "bsc-computer-science-it"
+  },
+  {
+    "name": "BSc Data Science / AI & ML",
+    "levels": [
+      "12"
+    ],
+    "category": "tech",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th PCM",
+    "jobs": [
+      "Data analyst",
+      "ML trainee"
+    ],
+    "goals": [
+      "degree",
+      "abroad"
+    ],
+    "id": "bsc-data-science-ai-ml"
+  },
+  {
+    "name": "BSc Cyber Security",
+    "levels": [
+      "12"
+    ],
+    "category": "tech",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Security analyst",
+      "SOC"
+    ],
+    "goals": [
+      "degree",
+      "earn"
+    ],
+    "id": "bsc-cyber-security"
+  },
+  {
+    "name": "B.Com / B.Com (Hons)",
+    "levels": [
+      "12"
+    ],
+    "category": "commerce",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (commerce/any)",
+    "jobs": [
+      "Accounts",
+      "Finance",
+      "Banking"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "business"
+    ],
+    "id": "b-com-b-com-hons"
+  },
+  {
+    "name": "BBA",
+    "levels": [
+      "12"
+    ],
+    "category": "commerce",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Management",
+      "Sales",
+      "Marketing"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "bba"
+  },
+  {
+    "name": "CA (Chartered Accountancy)",
+    "levels": [
+      "12"
+    ],
+    "category": "commerce",
+    "years": 4.5,
+    "duration": "~4.5 years",
+    "eligibility": "12th + CA Foundation",
+    "jobs": [
+      "Chartered accountant",
+      "Audit",
+      "Tax"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "ca-chartered-accountancy"
+  },
+  {
+    "name": "CS / CMA",
+    "levels": [
+      "12"
+    ],
+    "category": "commerce",
+    "years": 3.5,
+    "duration": "3–4 years",
+    "eligibility": "12th + entrance",
+    "jobs": [
+      "Company secretary",
+      "Cost accountant"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "cs-cma"
+  },
+  {
+    "name": "BA Economics",
+    "levels": [
+      "12"
+    ],
+    "category": "commerce",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Analyst",
+      "Banking",
+      "Civil services"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "abroad"
+    ],
+    "id": "ba-economics"
+  },
+  {
+    "name": "BA (English, History, Psychology…)",
+    "levels": [
+      "12"
+    ],
+    "category": "arts",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Teaching",
+      "Civil services",
+      "Media",
+      "HR"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "abroad"
+    ],
+    "id": "ba-english-history-psychology"
+  },
+  {
+    "name": "BA Psychology",
+    "levels": [
+      "12"
+    ],
+    "category": "arts",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Counsellor",
+      "HR",
+      "Research"
+    ],
+    "goals": [
+      "degree",
+      "health",
+      "abroad"
+    ],
+    "id": "ba-psychology"
+  },
+  {
+    "name": "BJMC (Journalism & Mass Comm)",
+    "levels": [
+      "12"
+    ],
+    "category": "arts",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Journalist",
+      "PR",
+      "Content",
+      "Anchor"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "bjmc-journalism-mass-comm"
+  },
+  {
+    "name": "B.Design (NIFT / NID / UCEED)",
+    "levels": [
+      "12"
+    ],
+    "category": "arts",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th + design entrance",
+    "jobs": [
+      "Designer",
+      "Fashion",
+      "Product"
+    ],
+    "goals": [
+      "degree",
+      "business",
+      "abroad"
+    ],
+    "id": "b-design-nift-nid-uceed"
+  },
+  {
+    "name": "BFA (Fine Arts)",
+    "levels": [
+      "12"
+    ],
+    "category": "arts",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Artist",
+      "Illustrator",
+      "Animation"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "bfa-fine-arts"
+  },
+  {
+    "name": "BA LLB (Integrated Law)",
+    "levels": [
+      "12"
+    ],
+    "category": "arts",
+    "years": 5,
+    "duration": "5 years",
+    "eligibility": "12th + CLAT",
+    "jobs": [
+      "Lawyer",
+      "Legal advisor",
+      "Judiciary"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "business"
+    ],
+    "id": "ba-llb-integrated-law"
+  },
+  {
+    "name": "BHM (Hotel Management)",
+    "levels": [
+      "12"
+    ],
+    "category": "vocational",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Hotel",
+      "Hospitality",
+      "Cruise",
+      "Catering"
+    ],
+    "goals": [
+      "degree",
+      "earn",
+      "abroad"
+    ],
+    "id": "bhm-hotel-management"
+  },
+  {
+    "name": "D.El.Ed / B.El.Ed (Teaching)",
+    "levels": [
+      "12"
+    ],
+    "category": "education",
+    "years": 2,
+    "duration": "2–4 years",
+    "eligibility": "12th (any)",
+    "jobs": [
+      "Primary teacher",
+      "School"
+    ],
+    "goals": [
+      "govt",
+      "degree"
+    ],
+    "id": "d-el-ed-b-el-ed-teaching"
+  },
+  {
+    "name": "NDA (National Defence Academy)",
+    "levels": [
+      "12"
+    ],
+    "category": "defence",
+    "years": 3,
+    "duration": "3 + 1 years",
+    "eligibility": "12th PCM/any + NDA exam",
+    "jobs": [
+      "Army/Navy/Air Force officer"
+    ],
+    "goals": [
+      "govt",
+      "degree"
+    ],
+    "id": "nda-national-defence-academy"
+  },
+  {
+    "name": "Agniveer",
+    "levels": [
+      "12"
+    ],
+    "category": "defence",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "10th/12th + exam",
+    "jobs": [
+      "Soldier",
+      "Defence services"
+    ],
+    "goals": [
+      "govt",
+      "earn"
+    ],
+    "id": "agniveer"
+  },
+  {
+    "name": "Digital Marketing (free certs)",
+    "levels": [
+      "12",
+      "10"
+    ],
+    "category": "vocational",
+    "years": 0.5,
+    "duration": "3–6 months",
+    "eligibility": "10th/12th",
+    "jobs": [
+      "Social media",
+      "Ads",
+      "Freelance"
+    ],
+    "goals": [
+      "earn",
+      "business"
+    ],
+    "id": "digital-marketing-free-certs"
+  },
+  {
+    "name": "Graphic Design (Canva / Adobe)",
+    "levels": [
+      "12",
+      "10"
+    ],
+    "category": "vocational",
+    "years": 0.5,
+    "duration": "2–6 months",
+    "eligibility": "10th/12th",
+    "jobs": [
+      "Designer",
+      "Freelance",
+      "Print shop"
+    ],
+    "goals": [
+      "earn",
+      "business"
+    ],
+    "id": "graphic-design-canva-adobe"
+  },
+  {
+    "name": "Excel / Tally / Accounting",
+    "levels": [
+      "12",
+      "10"
+    ],
+    "category": "vocational",
+    "years": 0.3,
+    "duration": "1–3 months",
+    "eligibility": "10th/12th",
+    "jobs": [
+      "Data entry",
+      "Accounts assistant"
+    ],
+    "goals": [
+      "earn",
+      "business"
+    ],
+    "id": "excel-tally-accounting"
+  },
+  {
+    "name": "Mobile & Computer Repair",
+    "levels": [
+      "12",
+      "10"
+    ],
+    "category": "vocational",
+    "years": 0.5,
+    "duration": "3–6 months",
+    "eligibility": "10th/12th",
+    "jobs": [
+      "Repair technician",
+      "Own shop"
+    ],
+    "goals": [
+      "earn",
+      "business"
+    ],
+    "id": "mobile-computer-repair"
+  },
+  {
+    "name": "Lateral entry to BTech 2nd year",
+    "levels": [
+      "diploma"
+    ],
+    "category": "engineering",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "Diploma + LEET/entrance",
+    "jobs": [
+      "Engineer",
+      "Design",
+      "Core"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "abroad"
+    ],
+    "id": "lateral-entry-to-btech-2nd-year"
+  },
+  {
+    "name": "D2D / Lateral entry to BSc 2nd year",
+    "levels": [
+      "diploma"
+    ],
+    "category": "bio",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "Diploma in same field (verify rules)",
+    "jobs": [
+      "Technician",
+      "Lab",
+      "Research"
+    ],
+    "goals": [
+      "degree",
+      "health"
+    ],
+    "id": "d2d-lateral-entry-to-bsc-2nd-year"
+  },
+  {
+    "name": "B.Voc (Bachelor of Vocation)",
+    "levels": [
+      "diploma",
+      "12"
+    ],
+    "category": "vocational",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "12th or diploma",
+    "jobs": [
+      "Skilled roles",
+      "Supervisor"
+    ],
+    "goals": [
+      "degree",
+      "earn"
+    ],
+    "id": "b-voc-bachelor-of-vocation"
+  },
+  {
+    "name": "AMIE (Engineering for working techs)",
+    "levels": [
+      "diploma"
+    ],
+    "category": "engineering",
+    "years": 4,
+    "duration": "4 years",
+    "eligibility": "Diploma + exams",
+    "jobs": [
+      "Engineer",
+      "Upgrade route"
+    ],
+    "goals": [
+      "degree",
+      "govt"
+    ],
+    "id": "amie-engineering-for-working-techs"
+  },
+  {
+    "name": "Upgrade diploma → relevant degree",
+    "levels": [
+      "diploma"
+    ],
+    "category": "vocational",
+    "years": 2,
+    "duration": "varies",
+    "eligibility": "Diploma (check university)",
+    "jobs": [
+      "Depends on field"
+    ],
+    "goals": [
+      "degree",
+      "earn"
+    ],
+    "id": "upgrade-diploma-relevant-degree"
+  },
+  {
+    "name": "MSc (Science / Biotech / etc.)",
+    "levels": [
+      "degree"
+    ],
+    "category": "bio",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "BSc in relevant subject",
+    "jobs": [
+      "Research",
+      "Teaching",
+      "Industry"
+    ],
+    "goals": [
+      "degree",
+      "abroad"
+    ],
+    "id": "msc-science-biotech-etc"
+  },
+  {
+    "name": "MBA",
+    "levels": [
+      "degree"
+    ],
+    "category": "commerce",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "Any degree + CAT/MAT",
+    "jobs": [
+      "Manager",
+      "Marketing",
+      "Finance"
+    ],
+    "goals": [
+      "degree",
+      "business",
+      "abroad"
+    ],
+    "id": "mba"
+  },
+  {
+    "name": "MCA",
+    "levels": [
+      "degree"
+    ],
+    "category": "tech",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "Degree with maths",
+    "jobs": [
+      "Software developer",
+      "IT"
+    ],
+    "goals": [
+      "degree",
+      "earn"
+    ],
+    "id": "mca"
+  },
+  {
+    "name": "B.Ed (Teaching)",
+    "levels": [
+      "degree"
+    ],
+    "category": "education",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "Any degree",
+    "jobs": [
+      "School teacher",
+      "Govt teacher"
+    ],
+    "goals": [
+      "govt",
+      "degree"
+    ],
+    "id": "b-ed-teaching"
+  },
+  {
+    "name": "LLB (3-year)",
+    "levels": [
+      "degree"
+    ],
+    "category": "arts",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "Any degree",
+    "jobs": [
+      "Lawyer",
+      "Legal advisor"
+    ],
+    "goals": [
+      "degree",
+      "business"
+    ],
+    "id": "llb-3-year"
+  },
+  {
+    "name": "MSc Nursing",
+    "levels": [
+      "degree"
+    ],
+    "category": "medical",
+    "years": 2,
+    "duration": "2 years",
+    "eligibility": "BSc Nursing",
+    "jobs": [
+      "Nurse educator",
+      "Admin"
+    ],
+    "goals": [
+      "health",
+      "abroad",
+      "govt"
+    ],
+    "id": "msc-nursing"
+  },
+  {
+    "name": "Government exam prep (SSC, Banking, UPSC)",
+    "levels": [
+      "degree",
+      "12"
+    ],
+    "category": "commerce",
+    "years": 1,
+    "duration": "6–18 months",
+    "eligibility": "Degree / 12th",
+    "jobs": [
+      "Govt officer",
+      "Bank PO",
+      "SSC posts"
+    ],
+    "goals": [
+      "govt",
+      "earn"
+    ],
+    "id": "government-exam-prep-ssc-banking-upsc"
+  },
+  {
+    "name": "NIOS — finish 10th or 12th",
+    "levels": [
+      "dropout"
+    ],
+    "category": "open",
+    "years": 1,
+    "duration": "1–2 years",
+    "eligibility": "Failed / dropped out",
+    "jobs": [
+      "Reopen every path"
+    ],
+    "goals": [
+      "degree",
+      "govt",
+      "earn"
+    ],
+    "id": "nios-finish-10th-or-12th"
+  },
+  {
+    "name": "IGNOU / Open University degree",
+    "levels": [
+      "dropout"
+    ],
+    "category": "open",
+    "years": 3,
+    "duration": "3 years",
+    "eligibility": "10th/12th (open)",
+    "jobs": [
+      "Degree holders",
+      "Govt eligible"
+    ],
+    "goals": [
+      "degree",
+      "govt"
+    ],
+    "id": "ignou-open-university-degree"
+  },
+  {
+    "name": "PMKVY / Skill India course",
+    "levels": [
+      "dropout",
+      "10"
+    ],
+    "category": "vocational",
+    "years": 0.5,
+    "duration": "2–6 months",
+    "eligibility": "Anyone",
+    "jobs": [
+      "Skilled jobs",
+      "Self-employment"
+    ],
+    "goals": [
+      "earn",
+      "business"
+    ],
+    "id": "pmkvy-skill-india-course"
+  },
+  {
+    "name": "Free digital skills (freelancing)",
+    "levels": [
+      "dropout",
+      "12",
+      "10"
+    ],
+    "category": "tech",
+    "years": 0.5,
+    "duration": "2–6 months",
+    "eligibility": "Anyone",
+    "jobs": [
+      "Freelance",
+      "Data entry",
+      "AI tasks"
+    ],
+    "goals": [
+      "earn",
+      "business"
+    ],
+    "id": "free-digital-skills-freelancing"
+  }
+]
