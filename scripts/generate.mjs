@@ -54,15 +54,23 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
   if (DRY) return null;
   if (!API_KEY) throw new Error("GEMINI_API_KEY is not set");
 
+  const generationConfig = {
+    temperature: 0.4,
+    topP: 0.9,
+    maxOutputTokens: 8192,
+    responseMimeType: "application/json",
+    responseSchema: schema,
+  };
+
+  // Gemini 2.5 models "think" by default, which eats output tokens and can
+  // truncate the JSON. Turn it off for fast, deterministic structured output.
+  if (/2\.5/.test(MODEL)) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0.4,
-      topP: 0.9,
-      maxOutputTokens: 8192,
-      responseMimeType: "application/json",
-      responseSchema: schema,
-    },
+    generationConfig,
     safetySettings: [
       "HARM_CATEGORY_HARASSMENT",
       "HARM_CATEGORY_HATE_SPEECH",
@@ -91,6 +99,12 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
 
       if (!res.ok) {
         const txt = await res.text();
+        // Some model versions reject thinkingConfig — drop it and retry once.
+        if (res.status === 400 && /thinking/i.test(txt) && body.generationConfig.thinkingConfig) {
+          log("  ! model rejected thinkingConfig, retrying without it");
+          delete body.generationConfig.thinkingConfig;
+          continue;
+        }
         throw new Error(`Gemini HTTP ${res.status}: ${txt.slice(0, 300)}`);
       }
 
@@ -99,6 +113,9 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
       if (!text) {
         const reason = json?.candidates?.[0]?.finishReason || "empty response";
         throw new Error(`No content from Gemini (${reason})`);
+      }
+      if (json?.candidates?.[0]?.finishReason === "MAX_TOKENS") {
+        log("  ! output hit MAX_TOKENS — the batch may be too large");
       }
       return JSON.parse(text);
     } catch (err) {
