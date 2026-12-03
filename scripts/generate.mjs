@@ -106,36 +106,86 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 /* Gemini call                                                         */
 /* ------------------------------------------------------------------ */
 
+const SAFETY_SETTINGS = [
+  "HARM_CATEGORY_HARASSMENT",
+  "HARM_CATEGORY_HATE_SPEECH",
+  "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+  "HARM_CATEGORY_DANGEROUS_CONTENT",
+].map((c) => ({ category: c, threshold: "BLOCK_ONLY_HIGH" }));
+
+// The API rejects different optional fields on different model versions
+// (a 400 INVALID_ARGUMENT with no useful message). So we try progressively
+// simpler request shapes until one is accepted, then remember what worked.
+let WORKING_VARIANT = null;
+
+function buildBody(prompt, schema, variant) {
+  const gc = { temperature: 0.4, topP: 0.9, maxOutputTokens: 8192 };
+  let text = prompt;
+
+  if (variant.schema && schema) {
+    gc.responseMimeType = "application/json";
+    gc.responseSchema = schema;
+  } else if (schema) {
+    text =
+      prompt +
+      "\n\nRespond with ONLY a JSON object (no markdown fences, no commentary) that matches this JSON Schema:\n" +
+      JSON.stringify(schema);
+  }
+
+  if (variant.thinking) gc.thinkingConfig = { thinkingBudget: 0 };
+
+  const body = {
+    contents: [{ role: "user", parts: [{ text }] }],
+    generationConfig: gc,
+  };
+  if (variant.safety) body.safetySettings = SAFETY_SETTINGS;
+  return body;
+}
+
+function parseLoose(text) {
+  let t = String(text).trim();
+  t = t.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+  try {
+    return JSON.parse(t);
+  } catch (e) {
+    /* fall through */
+  }
+  const a = t.indexOf("{");
+  const b = t.lastIndexOf("}");
+  if (a > -1 && b > a) return JSON.parse(t.slice(a, b + 1));
+  throw new Error("Could not parse JSON from model output");
+}
+
 async function callGemini(prompt, schema, { retries = 4 } = {}) {
   if (DRY) return null;
   if (!API_KEY) throw new Error("GEMINI_API_KEY is not set");
 
-  const generationConfig = {
-    temperature: 0.4,
-    topP: 0.9,
-    maxOutputTokens: 8192,
-    responseMimeType: "application/json",
-    responseSchema: schema,
-  };
+  const isThinkingModel = /2\.5|3\./.test(await resolveModel());
 
-  // Gemini 2.5 models "think" by default, which eats output tokens and can
-  // truncate the JSON. Turn it off for fast, deterministic structured output.
-  if (/2\.5|3\./.test(await resolveModel())) {
-    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  const ladder = [
+    { thinking: isThinkingModel, safety: true, schema: true },
+    { thinking: false, safety: true, schema: true },
+    { thinking: false, safety: false, schema: true },
+    { thinking: false, safety: false, schema: false },
+  ];
+
+  let variants = ladder;
+  if (WORKING_VARIANT) {
+    const match = ladder.find(
+      (v) =>
+        v.thinking === WORKING_VARIANT.thinking &&
+        v.safety === WORKING_VARIANT.safety &&
+        v.schema === WORKING_VARIANT.schema
+    );
+    if (match) variants = [match];
   }
 
-  const body = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig,
-    safetySettings: [
-      "HARM_CATEGORY_HARASSMENT",
-      "HARM_CATEGORY_HATE_SPEECH",
-      "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-      "HARM_CATEGORY_DANGEROUS_CONTENT",
-    ].map((c) => ({ category: c, threshold: "BLOCK_ONLY_HIGH" })),
-  };
+  let lastErr = null;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
+    const variant = variants[Math.min(attempt, variants.length - 1)];
+    const body = buildBody(prompt, schema, variant);
+
     try {
       const model = await resolveModel();
       const res = await fetch(
@@ -156,8 +206,8 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
 
       if (!res.ok) {
         const txt = await res.text();
+        lastErr = new Error(`Gemini HTTP ${res.status}: ${txt.slice(0, 300)}`);
 
-        // The model was retired or rejected — re-discover and try again.
         if (res.status === 404 && MODEL_SWITCHES < 3) {
           MODEL_SWITCHES++;
           log("  ! model unavailable, re-discovering a working model");
@@ -165,13 +215,15 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
           continue;
         }
 
-        // Some model versions reject thinkingConfig — drop it and retry once.
-        if (res.status === 400 && /thinking/i.test(txt) && body.generationConfig.thinkingConfig) {
-          log("  ! model rejected thinkingConfig, retrying without it");
-          delete body.generationConfig.thinkingConfig;
+        if (res.status === 400) {
+          log(
+            `  ! 400 with thinking=${variant.thinking} safety=${variant.safety} schema=${variant.schema} — trying a simpler request`
+          );
+          log(`    server said: ${txt.replace(/\s+/g, " ").slice(0, 240)}`);
           continue;
         }
-        throw new Error(`Gemini HTTP ${res.status}: ${txt.slice(0, 300)}`);
+
+        throw lastErr;
       }
 
       const json = await res.json();
@@ -183,15 +235,23 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
       if (json?.candidates?.[0]?.finishReason === "MAX_TOKENS") {
         log("  ! output hit MAX_TOKENS — the batch may be too large");
       }
-      return JSON.parse(text);
+
+      const parsed = parseLoose(text);
+      WORKING_VARIANT = variant;
+      if (attempt > 0) {
+        log(`  + accepted with thinking=${variant.thinking} safety=${variant.safety} schema=${variant.schema}`);
+      }
+      return parsed;
     } catch (err) {
+      lastErr = err;
       if (attempt === retries) throw err;
       const wait = Math.min(30000, 1500 * Math.pow(2, attempt));
       log(`  ! ${err.message} — retry ${attempt + 1}/${retries} in ${wait / 1000}s`);
       await sleep(wait);
     }
   }
-  throw new Error("Gemini call failed after retries");
+
+  throw lastErr || new Error("Gemini call failed after retries");
 }
 
 /* ------------------------------------------------------------------ */
