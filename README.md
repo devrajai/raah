@@ -72,7 +72,9 @@ The workflow lives at `.github/workflows/generate.yml`.
 
 1. Go to **Settings → Secrets and variables → Actions**.
 2. Add a repository secret named `GEMINI_API_KEY` with your Gemini API key.
-3. Optionally add a repository **variable** `GEMINI_MODEL` (default: `gemini-2.5-flash`).
+3. Optionally add a repository **variable** `GEMINI_MODEL` to force a specific model.
+   If you leave it unset, the script asks the API which models exist and picks the best
+   available one automatically — so retired model names never break the pipeline.
 
 **Run it**
 

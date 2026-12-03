@@ -62,7 +62,7 @@ jobs:
       - name: Generate content
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || '' }}
         run: |
           ARGS="--only=${{ github.event.inputs.only || 'all' }}"
           LIMIT="${{ github.event.inputs.limit || '0' }}"

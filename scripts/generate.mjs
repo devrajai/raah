@@ -15,7 +15,8 @@
  *
  * Env:
  *   GEMINI_API_KEY   required (never written to disk or logs)
- *   GEMINI_MODEL     optional, default gemini-2.5-flash
+ *   GEMINI_MODEL     optional override. If unset, the best available model
+ *                    is discovered automatically from the API.
  */
 
 import fs from "node:fs/promises";
@@ -26,8 +27,63 @@ const DATA_DIR = path.join(ROOT, "data");
 const OUT_DIR = path.join(DATA_DIR, "generated");
 
 const API_KEY = process.env.GEMINI_API_KEY || "";
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
+
+// Model names get retired often (e.g. gemini-2.5-flash was closed to new users).
+// We never hardcode one: we ask the API which models exist and pick the best.
+const PREFERRED_MODELS = [
+  "gemini-3.5-flash-lite", "gemini-3.5-flash",
+  "gemini-3-flash-lite", "gemini-3-flash",
+  "gemini-2.5-flash-lite", "gemini-2.5-flash",
+  "gemini-2.0-flash-lite", "gemini-2.0-flash",
+  "gemini-1.5-flash",
+];
+
+let RESOLVED_MODEL = null;
+let MODEL_SWITCHES = 0;
+
+async function resolveModel() {
+  if (RESOLVED_MODEL) return RESOLVED_MODEL;
+
+  // Explicit override wins.
+  if (process.env.GEMINI_MODEL) {
+    RESOLVED_MODEL = process.env.GEMINI_MODEL;
+    log(`model: ${RESOLVED_MODEL} (from GEMINI_MODEL)`);
+    return RESOLVED_MODEL;
+  }
+
+  try {
+    const res = await fetch(`${ENDPOINT}?key=${encodeURIComponent(API_KEY)}&pageSize=200`);
+    if (res.ok) {
+      const data = await res.json();
+      const names = (data.models || [])
+        .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map((m) => String(m.name).replace(/^models\//, ""));
+
+      for (const p of PREFERRED_MODELS) {
+        if (names.includes(p)) {
+          RESOLVED_MODEL = p;
+          log(`model: ${p} (auto-selected from ${names.length} available)`);
+          return p;
+        }
+      }
+      const fallback = names.find((n) => /flash/i.test(n)) || names[0];
+      if (fallback) {
+        RESOLVED_MODEL = fallback;
+        log(`model: ${fallback} (fallback — no preferred model matched)`);
+        return fallback;
+      }
+    } else {
+      log(`  ! could not list models (HTTP ${res.status})`);
+    }
+  } catch (e) {
+    log(`  ! model discovery failed: ${e.message}`);
+  }
+
+  RESOLVED_MODEL = "gemini-3.5-flash-lite";
+  log(`model: ${RESOLVED_MODEL} (default)`);
+  return RESOLVED_MODEL;
+}
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
@@ -64,7 +120,7 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
 
   // Gemini 2.5 models "think" by default, which eats output tokens and can
   // truncate the JSON. Turn it off for fast, deterministic structured output.
-  if (/2\.5/.test(MODEL)) {
+  if (/2\.5|3\./.test(await resolveModel())) {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
 
@@ -81,8 +137,9 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
 
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
+      const model = await resolveModel();
       const res = await fetch(
-        `${ENDPOINT}/${MODEL}:generateContent?key=${encodeURIComponent(API_KEY)}`,
+        `${ENDPOINT}/${model}:generateContent?key=${encodeURIComponent(API_KEY)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -99,6 +156,15 @@ async function callGemini(prompt, schema, { retries = 4 } = {}) {
 
       if (!res.ok) {
         const txt = await res.text();
+
+        // The model was retired or rejected — re-discover and try again.
+        if (res.status === 404 && MODEL_SWITCHES < 3) {
+          MODEL_SWITCHES++;
+          log("  ! model unavailable, re-discovering a working model");
+          RESOLVED_MODEL = null;
+          continue;
+        }
+
         // Some model versions reject thinkingConfig — drop it and retry once.
         if (res.status === 400 && /thinking/i.test(txt) && body.generationConfig.thinkingConfig) {
           log("  ! model rejected thinkingConfig, retrying without it");
@@ -329,7 +395,7 @@ async function pool(items, limit, worker) {
 /* ------------------------------------------------------------------ */
 
 async function main() {
-  log(`Raah generator — model=${MODEL} only=${ONLY} batch=${BATCH} dryRun=${DRY}`);
+  log(`Raah generator — model=auto only=${ONLY} batch=${BATCH} dryRun=${DRY}`);
 
   await fs.mkdir(OUT_DIR, { recursive: true });
 
@@ -450,7 +516,7 @@ async function main() {
 
   /* ---------------- meta ---------------- */
   const meta = {
-    model: MODEL,
+    model: await resolveModel(),
     generatedAt: new Date().toISOString(),
     counts: {
       courses: (await readJson(coursesOutFile, [])).length,
